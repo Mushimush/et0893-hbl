@@ -1,31 +1,22 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ET0893 home-based learning</title><style>
-:root{--bg:#F7F6F2;--card:#FFF;--fg:#1B2333;--mute:#5B6475;--line:#DAD8D0;--accent:#0B63B6;--soft:#E3EEF9;--good:#1E6B3A;--goodbg:#E3F2E8;--warn:#5A3A0E;--warnbg:#FFF1D6}
-@media (prefers-color-scheme:dark){:root{--bg:#10182B;--card:#18233B;--fg:#E8ECF4;--mute:#A3AEC2;--line:#2D3A57;--accent:#6DB7FF;--soft:#1D3152;--good:#7FD6A0;--goodbg:#16392A;--warn:#F6DDAA;--warnbg:#3B2E14;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Rubik,'Segoe UI',Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:36px 18px 80px}
-h1{font-size:clamp(30px,6vw,42px);line-height:1.15;margin:0 0 12px}
-h2{font-size:27px;line-height:1.25;margin:56px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
-h3{font-size:20px;margin:32px 0 8px}
-a{color:var(--accent)}li{margin:8px 0}
-code{font-family:'JetBrains Mono',Consolas,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-.codebox{position:relative;margin:14px 0}
-pre{background:#14213D;color:#E6EDF3;padding:44px 18px 16px;border-radius:8px;overflow-x:auto;line-height:1.55;margin:0}
-pre code{background:none;padding:0;font-size:14px;overflow-wrap:normal}
-pre.prompt{white-space:pre-wrap}pre.prompt code{font:400 16px/1.6 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
-pre .k{color:#7CC4FF}pre .s{color:#B8E29A}pre .c{color:#9AA7BC}
-.copy{position:absolute;top:8px;right:8px;font:600 13px 'Segoe UI',Arial,sans-serif;padding:5px 12px;border-radius:6px;border:1px solid #6A7A9C;background:#22335A;color:#FFF;cursor:pointer}
-blockquote{margin:16px 0;padding:10px 16px;border-radius:8px;background:var(--goodbg);color:var(--good)}
-blockquote p{margin:4px 0}
-.warn{margin:16px 0;padding:10px 16px;border-radius:8px;background:var(--warnbg);color:var(--warn)}.warn p{margin:4px 0}
-.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:16px}
-th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--soft)}
-ul.ticks{list-style:none;padding:0}ul.ticks label{display:flex;gap:12px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}
-ul.ticks input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--accent)}
-details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:0 16px}
-summary{cursor:pointer;padding:12px 0;font-weight:600}summary::after{content:" (show answer)";font-weight:400;font-size:14px;color:var(--accent)}details[open] summary::after{content:" (hide)"}
-figure{margin:20px 0}figure img{display:block;width:260px;max-width:100%;border:1px solid var(--line);border-radius:14px}figcaption{color:var(--mute);font-size:15px;margin-top:6px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body{margin:0;background:#fff;color:#000;font:16px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:800px;margin:0 auto;padding:20px 16px 60px}
+.top{border-bottom:2px solid #000;padding-bottom:6px;margin:0 0 20px;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:26px;line-height:1.25;margin:0 0 10px}h2{font-size:21px;margin:36px 0 8px}h3{font-size:17px;margin:24px 0 6px}
+a{color:#00c}a:visited{color:#551a8b}li{margin:4px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.95em;overflow-wrap:anywhere}
+.codebox{margin:10px 0}
+pre{background:#f5f5f5;border:1px solid #bbb;padding:10px 12px;overflow-x:auto;line-height:1.4;margin:0}
+pre code{font-size:14px;overflow-wrap:normal}
+pre.prompt{white-space:pre-wrap}pre.prompt code{font:15px/1.5 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+pre .k{color:#00f}pre .s{color:#a31515}pre .c{color:#008000}
+.copy{font-size:13px;margin:0 0 4px}
+blockquote{margin:10px 0 14px 24px;padding:0}blockquote p{margin:4px 0}
+.warn{border:1px solid #000;padding:6px 12px;margin:14px 0}.warn p{margin:4px 0}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse}th,td{border:1px solid #888;text-align:left;vertical-align:top;padding:5px 9px}th{background:#e6e6e6}
+ul.ticks{list-style:none;padding:0}ul.ticks label{display:flex;gap:8px;align-items:flex-start}ul.ticks input{margin:4px 0 0;flex:none;width:16px;height:16px}
+details{margin:10px 0}summary{cursor:pointer}details[open]{padding-bottom:4px}
+details>*:not(summary){margin-left:18px}
+figure{margin:14px 0}figure img{display:block;width:230px;max-width:100%;border:1px solid #888}figcaption{font-size:14px;margin-top:4px}
 @media print{.copy{display:none}pre{white-space:pre-wrap}}
-
-.cards{list-style:none;padding:0}.card{display:block;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:8px;text-decoration:none}.card:hover{border-color:var(--accent)}.card b{display:block;font-size:20px}.card span{color:var(--mute)}</style></head><body><main><h1>Home-based learning</h1><p><b>ET0893 Mobile Applications Development, Weeks 12 and 13</b></p><p>Start with the setup checklist, then do one guide each week. Hand in your work on PoliteMall.</p><ul class="cards"><li><a class="card" href="setup/"><b>Setup checklist</b><span>Do this before 4 January</span></a></li><li><a class="card" href="week12/"><b>Week 12: put a web page inside your app</b><span>4 to 8 January</span></a></li><li><a class="card" href="week13/"><b>Week 13: build an app with AI</b><span>11 to 15 January</span></a></li></ul></main></body></html>
+</style></head><body><main><p class="top"><span>ET0893 Mobile Applications Development</span><span>AY26/27 Semester 2</span></p><h1>Home-based learning, Weeks 12 and 13</h1><p>Do the setup checklist first. Submit your work on PoliteMall.</p><div class="tw"><table><tr><th>When</th><th>What to do</th></tr><tr><td>Before 4 January</td><td><a href="setup/">Setup checklist</a></td></tr><tr><td>Week 12, 4 to 8 January</td><td><a href="week12/">Plug-ins and WebView (Chapter 6, Lab 6)</a></td></tr><tr><td>Week 13, 11 to 15 January</td><td><a href="week13/">Creating an app with AI (Chapter 7, Lab 7)</a></td></tr></table></div></main></body></html>
