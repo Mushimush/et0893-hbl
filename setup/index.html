@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ET0893 Setup Checklist - before Week 12</title><style>
+:root{--bg:#F7F6F2;--card:#FFF;--fg:#1B2333;--mute:#5B6475;--line:#DAD8D0;--accent:#0B63B6;--soft:#E3EEF9;--good:#1E6B3A;--goodbg:#E3F2E8;--warn:#5A3A0E;--warnbg:#FFF1D6}
+@media (prefers-color-scheme:dark){:root{--bg:#10182B;--card:#18233B;--fg:#E8ECF4;--mute:#A3AEC2;--line:#2D3A57;--accent:#6DB7FF;--soft:#1D3152;--good:#7FD6A0;--goodbg:#16392A;--warn:#F6DDAA;--warnbg:#3B2E14;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Rubik,'Segoe UI',Arial,sans-serif}
+main{max-width:780px;margin:0 auto;padding:36px 18px 80px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.15;margin:0 0 12px}
+h2{font-size:27px;line-height:1.25;margin:56px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:20px;margin:32px 0 8px}
+a{color:var(--accent)}li{margin:8px 0}
+code{font-family:'JetBrains Mono',Consolas,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.codebox{position:relative;margin:14px 0}
+pre{background:#14213D;color:#E6EDF3;padding:44px 18px 16px;border-radius:8px;overflow-x:auto;line-height:1.55;margin:0}
+pre code{background:none;padding:0;font-size:14px;overflow-wrap:normal}
+pre.prompt{white-space:pre-wrap}pre.prompt code{font:400 16px/1.6 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
+pre .k{color:#7CC4FF}pre .s{color:#B8E29A}pre .c{color:#9AA7BC}
+.copy{position:absolute;top:8px;right:8px;font:600 13px 'Segoe UI',Arial,sans-serif;padding:5px 12px;border-radius:6px;border:1px solid #6A7A9C;background:#22335A;color:#FFF;cursor:pointer}
+blockquote{margin:16px 0;padding:10px 16px;border-radius:8px;background:var(--goodbg);color:var(--good)}
+blockquote p{margin:4px 0}
+.warn{margin:16px 0;padding:10px 16px;border-radius:8px;background:var(--warnbg);color:var(--warn)}.warn p{margin:4px 0}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--soft)}
+ul.ticks{list-style:none;padding:0}ul.ticks label{display:flex;gap:12px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+ul.ticks input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:600}summary::after{content:" (show answer)";font-weight:400;font-size:14px;color:var(--accent)}details[open] summary::after{content:" (hide)"}
+figure{margin:20px 0}figure img{display:block;width:260px;max-width:100%;border:1px solid var(--line);border-radius:14px}figcaption{color:var(--mute);font-size:15px;margin-top:6px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media print{.copy{display:none}pre{white-space:pre-wrap}}
+</style></head><body><main><p><a href="../">All guides</a></p><h1>Setup checklist</h1>
+<p><strong>ET0893 Mobile Applications Development.</strong> Finish this before Week 12 starts on Monday 4 January. If something fails now, there is still time to get help.</p>
+<p>You need a Windows laptop, the internet, and Flutter from Week 1.</p>
+<h2>1. Check Flutter</h2>
+<ol>
+<li>Open VS Code.</li>
+<li>At the top, click <strong>Terminal</strong>, then <strong>New Terminal</strong>. A panel opens at the bottom.</li>
+<li>Type this and press Enter:</li>
+</ol>
+<div class="codebox"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>flutter doctor</code></pre></div>
+<blockquote>
+<p><strong>You should see:</strong> a green tick beside <strong>Flutter</strong> and beside <strong>Android toolchain</strong>. A warning beside Visual Studio is fine. We do not use it.</p>
+</blockquote>
+<p><strong>Red cross beside Android toolchain?</strong> Type <code>flutter doctor --android-licenses</code>, press Enter, then type <code>y</code> and press Enter for each question.</p>
+<h2>2. Check your emulator</h2>
+<ol>
+<li>In VS Code, press <strong>Ctrl+Shift+P</strong>. A search box opens at the top.</li>
+<li>Type <code>launch emulator</code> and click <strong>Flutter: Launch Emulator</strong>.</li>
+<li>Click your Android phone in the list.</li>
+<li>Wait. The first start can take a few minutes.</li>
+</ol>
+<blockquote>
+<p><strong>You should see:</strong> a phone on your screen, showing its home page.</p>
+</blockquote>
+<p><strong>No phone in the list?</strong> Open Android Studio, click <strong>More Actions</strong>, then <strong>Virtual Device Manager</strong>, and create a phone there.</p>
+<h2>3. Check that an app runs</h2>
+<ol>
+<li>In VS Code, click <strong>File</strong>, then <strong>Open Folder…</strong>, and open an app you made in class, such as your Lab 5 app.</li>
+<li>Press <strong>F5</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>You should see:</strong> your app on the emulator.</p>
+</blockquote>
+<div class="warn"><p><strong>You need the emulator or a real Android phone in Week 12.</strong> The Week 12 apps do not run in Chrome.</p></div>
+<h2>4. Check Gemini, for Week 13</h2>
+<ol>
+<li>Open Chrome and go to <a href="https://gemini.google.com">gemini.google.com</a>.</li>
+<li>Sign in with your own Google account. The free version is enough.</li>
+<li>Type <code>Say hello in Dart</code> and press Enter.</li>
+</ol>
+<blockquote>
+<p><strong>You should see:</strong> a short piece of Dart code.</p>
+</blockquote>
+<div class="warn"><p><strong>You do not need to pay for anything in Week 12 or Week 13.</strong> If a page asks for a payment card, stop and close it.</p></div>
+<h2>Tick when done</h2>
+<ul class="ticks"><li><label><input type="checkbox" id="t1"><span><code>flutter doctor</code> shows a tick beside Flutter and Android toolchain</span></label></li><li><label><input type="checkbox" id="t2"><span>My emulator or Android phone starts</span></label></li><li><label><input type="checkbox" id="t3"><span>One of my class apps runs on it</span></label></li><li><label><input type="checkbox" id="t4"><span>Gemini answers me in Chrome</span></label></li></ul>
+<h2>Something not working?</h2>
+<p>Send your lecturer these three things before Week 12:</p>
+<ol>
+<li>The step number you are on.</li>
+<li>A screenshot of the whole VS Code window.</li>
+<li>The red error message, copied as text.</li>
+</ol></main><script>
+(function(){var K='hbl-setup',b=[].slice.call(document.querySelectorAll('ul.ticks input')),s={};
+try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+b.forEach(function(x){x.checked=!!s[x.id];x.addEventListener('change',function(){s[x.id]=x.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}})});
+[].slice.call(document.querySelectorAll('.copy')).forEach(function(c){c.addEventListener('click',function(){
+var code=c.parentNode.querySelector('code'),done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1500)},
+pick=function(){var r=document.createRange();r.selectNodeContents(code);var g=getSelection();g.removeAllRanges();g.addRange(r);if(document.execCommand('copy'))done();else c.textContent='Press Ctrl+C'};
+if(navigator.clipboard)navigator.clipboard.writeText(code.textContent).then(done,pick);else pick();})});})();
+</script></body></html>
