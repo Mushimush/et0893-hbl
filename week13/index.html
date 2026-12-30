@@ -22,12 +22,14 @@ figure{margin:14px 0}figure img{display:block;width:230px;max-width:100%;border:
 </style></head><body><main><p><a href="../">All guides</a></p><p class='top'><span>ET0893 Mobile Applications Development</span><span>AY26/27 Semester 2</span></p><h1>Week 13: Creating an app with AI (Chapter 7, Lab 7)</h1>
 <p>Home-based learning, 11 to 15 January</p>
 <p>You will make a notes app using the free version of Gemini. Gemini writes the code from your prompts. You have to test the code and be able to explain it.</p>
+<p>Watch the <strong>Week 13 video</strong> as you work. It is in the same place as this guide on PoliteMall. Watch one step, pause, then do that step yourself.</p>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Part</th>
 <th>What you do</th>
 <th>Needed?</th>
+<th>Video starts at</th>
 </tr>
 </thead>
 <tbody>
@@ -35,46 +37,55 @@ figure{margin:14px 0}figure img{display:block;width:230px;max-width:100%;border:
 <td>1</td>
 <td>Learn what AI can and cannot do</td>
 <td>Must do</td>
+<td>0:41</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Get ready</td>
 <td>Must do</td>
+<td>4:40</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Build My Notes with 5 prompts</td>
 <td>Must do</td>
+<td>5:34</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Fix an error with Gemini</td>
 <td>Must do</td>
+<td>10:09</td>
 </tr>
 <tr>
 <td>5</td>
 <td>Explain your code</td>
 <td>Must do</td>
+<td>11:18</td>
 </tr>
 <tr>
 <td>6</td>
 <td>Prepare your Mini Project proposal</td>
 <td>Must do, with your team</td>
+<td>12:02</td>
 </tr>
 <tr>
 <td>7</td>
 <td>Get ready for Class Test 2</td>
 <td>Must do</td>
+<td>12:21</td>
 </tr>
 <tr>
 <td>8</td>
 <td>Hand in</td>
 <td>Must do</td>
+<td>16:14</td>
 </tr>
 <tr>
 <td>Extra</td>
 <td>Add your own feature, or try an AI agent</td>
 <td>Optional</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
@@ -140,10 +151,31 @@ figure{margin:14px 0}figure img{display:block;width:230px;max-width:100%;border:
 </tr>
 </tbody>
 </table></div>
-<p>You must be able to explain every line you hand in.</p>
+<p>AI tools are getting better, and you do not need special words in your prompt. Just say clearly what you want. An agent can even run the code and fix some of its own errors. These three things are still your job:</p>
+<ol>
+<li>Decide what the app should do.</li>
+<li>Test that it really does it.</li>
+<li>Understand the code. You must be able to explain it yourself.</li>
+</ol>
 <details><summary>Q: Gemini gives you code and says it works. Is that enough?</summary><p>No. Gemini did not run it on your phone. You must run it and test it yourself.</p></details>
 <h3>Privacy</h3>
 <p>Never paste passwords, NRIC numbers, phone numbers or other people's details into an AI chat.</p>
+<h3>Secret keys and the <code>.env</code> file</h3>
+<p>Some services, such as a weather or AI service, give you an <strong>API key</strong>. It is like a password for your app. Anyone who has it can use the service as you, and you may have to pay.</p>
+<p>My Notes does not use a key, so you have nothing to hide this week. If your Mini Project uses one:</p>
+<ol>
+<li>Do not type the key in your Dart code. Make a file named <code>.env</code> in your project folder and put it there:</li>
+</ol>
+<div class="codebox"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>WEATHER_KEY=your-key-here</code></pre></div>
+<ol start="2">
+<li>Open the file <code>.gitignore</code> in the same folder and add this line, so that Git does not upload your key to GitHub. Do this <strong>before</strong> your first commit:</li>
+</ol>
+<div class="codebox"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>.env</code></pre></div>
+<ol start="3">
+<li>Never paste the key or the <code>.env</code> file into an AI chat. If you use an AI agent, tell it not to open <code>.env</code>.</li>
+</ol>
+<p>The package <code>flutter_dotenv</code> lets your app read the file.</p>
+<p>A key inside a finished app can still be found by someone who takes the app apart, so <code>.env</code> does not hide it completely. If a key leaks, delete it on the service's website and make a new one.</p>
 <h2>Part 2. Get ready</h2>
 <h3>Step 1. Make the project</h3>
 <ol>
@@ -213,7 +245,7 @@ figure{margin:14px 0}figure img{display:block;width:230px;max-width:100%;border:
 <li>Fill in one row of your prompt log.</li>
 </ol>
 <p><strong>To run the app:</strong> press <strong>F5</strong> the first time. After that, press <strong>Ctrl+Shift+F5</strong> to restart it. This app has no plug-ins, so it can run on your emulator or in Chrome.</p>
-<p><strong>Your code will not look exactly like your friend's.</strong> Gemini writes a slightly different answer each time. That is fine if the test passes.</p>
+<p><strong>Your code will not look exactly like your friend's.</strong> Gemini writes a slightly different answer each time. The names in the code, the colours and the buttons may also be different from the video. For example, you may get a <strong>+</strong> button instead of the word Add. That is fine if the test passes.</p>
 <p><strong>Stuck on a prompt?</strong> Under each one there is a working version. Paste it into <code>main.dart</code> and carry on. Write "used the working version" in your log.</p>
 <h3>Prompt 1. Show a list</h3>
 <div class="codebox"><button type="button" class="copy">Copy</button><pre tabindex="0" class="prompt"><code>I am a beginner learning Flutter. Write a notes app called My Notes in one file, lib/main.dart. The first screen shows a list of notes. Each note has a title and a body. Start with two sample notes. Use only Flutter, with no extra packages. Keep the notes in a List in memory. Do not add any other features yet. Give me the full file, then explain it in 5 short points.</code></pre></div>
@@ -868,7 +900,7 @@ figure{margin:14px 0}figure img{display:block;width:230px;max-width:100%;border:
 <p>Test: you should see "Please enter a title" when you save an empty title, and "No notes yet" after you delete every note.</p>
 </blockquote>
 <p>The message may cover the Save button for a few seconds. Wait for it to go, then tap Save again.</p>
-<ul class="ticks"><li><label><input type="checkbox" id="t1"><span>I took <strong>screenshot 1</strong>: my list with a note I added myself</span></label></li><li><label><input type="checkbox" id="t2"><span>I took <strong>screenshot 2</strong>: the "Please enter a title" message</span></label></li></ul>
+<ul class="ticks"><li><label><input type="checkbox" id="t1"><span>I can add, edit and delete a note</span></label></li><li><label><input type="checkbox" id="t2"><span>I see "Please enter a title" when the title is empty</span></label></li></ul>
 <details><summary>Working version after prompt 5</summary><div class="codebox"><button type="button" class="copy">Copy</button><pre tabindex="0"><code><span class="k">import</span> <span class="s">'package:flutter/material.dart'</span>;
 
 <span class="k">void</span> main() {
@@ -1096,7 +1128,7 @@ figure{margin:14px 0}figure img{display:block;width:230px;max-width:100%;border:
 <h2>Part 4. Fix an error with Gemini</h2>
 <p>You will break your app on purpose, then fix it.</p>
 <ol>
-<li>If your code is different from the working version, first paste in the <strong>working version after prompt 5</strong>, so these steps match.</li>
+<li>If your code is different from the working version, first paste in the <strong>working version after prompt 5</strong>, so these steps match. Your own code is still in your Gemini chat if you want it back later.</li>
 <li>In <code>main.dart</code>, press <strong>Ctrl+F</strong> and type <code>onPressed: _saveNote</code>.</li>
 <li>Add an <code>s</code>, so the line says:</li>
 </ol>
@@ -1134,6 +1166,7 @@ figure{margin:14px 0}figure img{display:block;width:230px;max-width:100%;border:
 <ul class="ticks"><li><label><input type="checkbox" id="t4"><span><strong>C1 (15%)</strong> Who the app is for and why, with social, economic and technology factors</span></label></li><li><label><input type="checkbox" id="t5"><span><strong>C2 (20%)</strong> Research or interviews with real users, and what they need</span></label></li><li><label><input type="checkbox" id="t6"><span><strong>C3 (15%)</strong> A few ideas, each scored for "do people want it?" and "can we build it?"</span></label></li><li><label><input type="checkbox" id="t7"><span><strong>C4 (15%)</strong> The best idea, with reasons</span></label></li><li><label><input type="checkbox" id="t8"><span><strong>C5 (10%)</strong> A sketch of your app</span></label></li><li><label><input type="checkbox" id="t9"><span><strong>C6 (25%)</strong> A block diagram: your screens, and the plug-ins or services each one uses</span></label></li></ul>
 <p>C6 is worth the most and is easy to forget, so start with it.</p>
 <p>You may use AI to help, but say so. For each use, write down the name of the tool, who used it, the prompt, and what you did with the answer. Your interviews must be with real people.</p>
+<p>If your app will use a service with a secret key, read <strong>Secret keys</strong> in Part 1 first.</p>
 <h2>Part 7. Get ready for Class Test 2</h2>
 <p>Class Test 2 is in <strong>Week 14</strong> and covers Chapters 5, 6 and 7. Read the notes, then try the questions without looking back.</p>
 <h3>Chapter 5: lists and navigation</h3>
@@ -1190,7 +1223,7 @@ figure{margin:14px 0}figure img{display:block;width:230px;max-width:100%;border:
 <tbody>
 <tr>
 <td>API</td>
-<td>Application Programming Interface</td>
+<td>Application Programming Interface. The part of someone else's code that you use, like a socket on the wall</td>
 </tr>
 <tr>
 <td>Dart API</td>
@@ -1202,7 +1235,7 @@ figure{margin:14px 0}figure img{display:block;width:230px;max-width:100%;border:
 </tr>
 <tr>
 <td>Plug-in</td>
-<td>Dart code plus Android or iOS code. It works only on the platforms it supports</td>
+<td>A package you add, like a new socket with its own wiring. It has Dart code plus Android or iOS code, and works only on the platforms it supports</td>
 </tr>
 <tr>
 <td>Platform channel</td>
@@ -1243,9 +1276,10 @@ figure{margin:14px 0}figure img{display:block;width:230px;max-width:100%;border:
 <details><summary>Question 11: Gemini uses a widget that VS Code underlines in red, and you cannot find it in the Flutter documentation. What probably happened?</summary><p>Gemini <strong>made it up</strong>. Tell it the exact error and ask for another way.</p></details>
 <details><summary>Question 12: You ask for a search box. Gemini also adds a login screen. What could you add to your prompt?</summary><p>"Do not add any other features."</p></details>
 <p><strong>Got one wrong?</strong> Open the slides for that week and read that topic again: Week 11 for questions 1 to 5, Week 12 for 6 to 10, and Week 13 for 11 and 12.</p>
+<p><strong>Want more practice?</strong> Read the study guide and try the 30 questions in the <a href="https://github.com/StanleySP-eng/mad-class-test-2-prep">Class Test 2 practice set</a>.</p>
 <h2>Part 8. Hand in</h2>
-<p>Put these in one Word or PDF file and upload it to PoliteMall by the date your lecturer gives:</p>
-<ul class="ticks"><li><label><input type="checkbox" id="t10"><span>Screenshot 1: my list with a note I added</span></label></li><li><label><input type="checkbox" id="t11"><span>Screenshot 2: the "Please enter a title" message</span></label></li><li><label><input type="checkbox" id="t12"><span>My prompt log, with at least 6 rows: 5 prompts and 1 error fix</span></label></li><li><label><input type="checkbox" id="t13"><span>My answers to the three questions below</span></label></li></ul>
+<p>Put these in one Word or PDF file and upload it to PoliteMall by the date your lecturer gives. You do not need to hand in screenshots or code.</p>
+<ul class="ticks"><li><label><input type="checkbox" id="t10"><span>My prompt log, with at least 6 rows: 5 prompts and 1 error fix</span></label></li><li><label><input type="checkbox" id="t11"><span>My answers to the three questions below</span></label></li></ul>
 <p>Answer in your own words. Do not use AI for these. One or two sentences each is enough.</p>
 <ol>
 <li>What is the difference between an AI chat and an AI agent?</li>
