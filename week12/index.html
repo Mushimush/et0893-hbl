@@ -37,37 +37,37 @@ figure{margin:14px 0}figure img{display:block;width:230px;max-width:100%;border:
 <td>1</td>
 <td>Warm up: moving between screens</td>
 <td>Must do</td>
-<td>0:42</td>
+<td>0:45</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Learn what a plug-in is</td>
 <td>Must do</td>
-<td>3:13</td>
+<td>3:16</td>
 </tr>
 <tr>
 <td>3</td>
 <td>App 1: helpline viewer (Practical 6.1)</td>
 <td>Must do</td>
-<td>6:53</td>
+<td>6:56</td>
 </tr>
 <tr>
 <td>4</td>
 <td>App 2: city guide</td>
 <td>Must do</td>
-<td>10:57</td>
+<td>11:00</td>
 </tr>
 <tr>
 <td>5</td>
 <td>Google Maps (Practical 6.2)</td>
 <td>Read it. Building it is optional</td>
-<td>14:16</td>
+<td>14:19</td>
 </tr>
 <tr>
 <td>6</td>
-<td>Hand in</td>
+<td>Check yourself</td>
 <td>Must do</td>
-<td>17:01</td>
+<td>17:05</td>
 </tr>
 </tbody>
 </table></div>
@@ -612,14 +612,11 @@ Navigator.push(
 </tbody>
 </table></div>
 <p>Still stuck after 15 minutes? Send your lecturer the step number, a screenshot, and the error copied as text. Then carry on with a part you can do.</p>
-<h2>Part 6. Hand in</h2>
-<p>Answer these three questions in one Word or PDF file, and upload it to PoliteMall by the date your lecturer gives. You do not need to hand in screenshots or code.</p>
-<p>Answer in your own words. One or two sentences each is enough.</p>
-<ol>
-<li>What is the difference between an API and a plug-in?</li>
-<li>How does the second screen know which city was tapped?</li>
-<li>What do <code>WebViewController</code> and <code>WebViewWidget</code> each do?</li>
-</ol>
+<h2>Part 6. Check yourself</h2>
+<p>There is nothing to hand in. Say your answer in your own words first, then click the question to check.</p>
+<details><summary>Question 1: What is the difference between an API and a plug-in?</summary><p>An API is the part of someone else's code that you <strong>use</strong>, like a socket on the wall. A plug-in is a package you <strong>add</strong> when Flutter does not have what you need. It comes with its own API.</p></details>
+<details><summary>Question 2: How does the second screen know which city was tapped?</summary><p>The first screen passes the city's name through the <strong>constructor</strong>: <code>CityWebScreen(city: ...)</code>. The second screen reads it with <code>widget.city</code>.</p></details>
+<details><summary>Question 3: What do <code>WebViewController</code> and <code>WebViewWidget</code> each do?</summary><p><code>WebViewController</code> loads the page and controls it. <code>WebViewWidget</code> displays the page on the screen.</p></details>
 <p><strong>Next week:</strong> you build a notes app with the help of Gemini. Make sure you can sign in at <a href="https://gemini.google.com">gemini.google.com</a>.</p></main><script>
 (function(){var K='hbl-w12',b=[].slice.call(document.querySelectorAll('ul.ticks input')),s={};
 try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
